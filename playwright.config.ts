@@ -13,7 +13,8 @@ export default defineConfig({
   // timeout: 5000,
   use: {
     storageState: 'storageState.json',
-    trace: 'on',
+    // Traces record typed passwords, and CI publishes the report as an artifact.
+    trace: process.env.CI ? 'off' : 'on',
     baseURL: process.env.ENV === 'production' 
       ? baseEnvUrl.production.home
       : process.env.ENV === 'staging' 
