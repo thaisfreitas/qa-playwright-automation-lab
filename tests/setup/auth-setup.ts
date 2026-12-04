@@ -2,6 +2,9 @@ import { test as setup, type Page } from '@playwright/test';
 import LoginPage from '../ui/pages/login-page';
 import uiPages from '../utils/uiPages';
 
+// Start logged out: the session saved by global-setup would hide the login form.
+setup.use({ storageState: { cookies: [], origins: [] } });
+
 const adminFile = '.auth/admin.json';
 
 setup('authenticate as admin', async ({ page }) => {
